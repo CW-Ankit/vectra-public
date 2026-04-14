@@ -29,8 +29,22 @@ export async function uploadToTelegram(buffer: Buffer, filename: string, mimeTyp
     }
   );
 
+  // Telegram might return the file in different fields depending on how it's processed
+  const msg = message as any;
+  const fileId = msg.document?.file_id || 
+                 msg.video?.file_id || 
+                 msg.audio?.file_id || 
+                 msg.photo?.[msg.photo.length - 1]?.file_id ||
+                 msg.animation?.file_id ||
+                 msg.voice?.file_id;
+
+  if (!fileId) {
+    console.error('Telegram Upload Error - Full Response:', JSON.stringify(message, null, 2));
+    throw new Error(`Failed to get file_id from Telegram response for ${filename}`);
+  }
+
   return {
-    file_id: (message as any).document.file_id,
+    file_id: fileId,
     message_id: message.message_id,
     chat_id: TELEGRAM_CHAT_ID,
   };

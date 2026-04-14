@@ -1,6 +1,7 @@
 import dbConnect from './mongodb';
 import User from './models/User';
-import Block from './models/Block';
+import File from './models/File';
+import Folder from './models/Folder';
 
-export { dbConnect, User, Block };
+export { dbConnect, User, File, Folder };
 export * from './mongodb';

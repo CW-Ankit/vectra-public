@@ -1,0 +1,37 @@
+import mongoose from 'mongoose';
+
+const FolderSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+  },
+  parentId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Folder',
+    default: null,
+  },
+  name: {
+    type: String,
+    required: true,
+  },
+  status: {
+    type: String,
+    enum: ['active', 'trashed', 'deleted'],
+    default: 'active',
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+  updatedAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+FolderSchema.pre('save', function() {
+  this.updatedAt = new Date();
+});
+
+export default mongoose.models.Folder || mongoose.model('Folder', FolderSchema);

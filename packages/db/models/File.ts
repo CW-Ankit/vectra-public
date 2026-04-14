@@ -1,0 +1,61 @@
+import mongoose from 'mongoose';
+
+const FileSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+  },
+  folderId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Folder',
+    default: null,
+  },
+  name: {
+    type: String,
+    required: true,
+  },
+  mimeType: {
+    type: String,
+  },
+  size: {
+    type: Number,
+  },
+  hash: {
+    type: String,
+  },
+  chunks: [{
+    fileId: String,
+    messageId: Number,
+    chunkIndex: Number,
+  }],
+  previewUrl: {
+    type: String,
+    default: null,
+  },
+  qualities: {
+    '144p': { fileId: String, messageId: Number },
+    '360p': { fileId: String, messageId: Number },
+    '720p': { fileId: String, messageId: Number },
+  },
+  hlsUrl: String,
+  status: {
+    type: String,
+    enum: ['active', 'trashed', 'deleted'],
+    default: 'active',
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+  updatedAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+FileSchema.pre('save', function() {
+  this.updatedAt = new Date();
+});
+
+export default mongoose.models.File || mongoose.model('File', FileSchema);
