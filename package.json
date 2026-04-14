@@ -1,0 +1,16 @@
+{
+  "name": "vectra",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build"
+  },
+  "keywords": [],
+  "author": "Ankit Sahu",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@vectra/auth",
+  "version": "0.1.0",
+  "main": "./index.ts",
+  "dependencies": {
+    "jose": "^6",
+    "bcryptjs": "^3",
+    "@vectra/db": "workspace:*"
+  }
+}
