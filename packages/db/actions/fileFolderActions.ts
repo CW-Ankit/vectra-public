@@ -144,3 +144,17 @@ export async function setFolderColor(userId: string, folderId: string, color: st
     updatedAt: updated.updatedAt,
   };
 }
+
+/**
+ * Cleanup helper to remove legacy folder tags for a user in bulk.
+ */
+export async function removeLegacyFolderTags(userId: string): Promise<number> {
+  await dbConnect();
+
+  const result = await Folder.updateMany(
+    { userId: toObjectId(userId), tags: { $exists: true } },
+    { $unset: { tags: '' }, $set: { updatedAt: new Date() } },
+  );
+
+  return result.modifiedCount;
+}
