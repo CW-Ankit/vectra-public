@@ -3,8 +3,14 @@ import dbConnect from '../mongodb';
 import File from '../models/File';
 import Folder from '../models/Folder';
 
+/**
+ * Dashboard layout mode supported by the client UI.
+ */
 export type DashboardLayout = 'list' | 'grid';
 
+/**
+ * Serialized folder record returned in dashboard listings.
+ */
 export interface DashboardFolderItem {
   id: string;
   name: string;
@@ -14,6 +20,9 @@ export interface DashboardFolderItem {
   kind: 'folder';
 }
 
+/**
+ * Serialized file record returned in dashboard listings.
+ */
 export interface DashboardFileItem {
   id: string;
   name: string;
@@ -23,12 +32,22 @@ export interface DashboardFileItem {
   kind: 'file';
 }
 
+/**
+ * Combined dashboard payload shape for list retrieval.
+ */
 export interface DashboardListResponse {
   layout: DashboardLayout;
   folders: DashboardFolderItem[];
   files: DashboardFileItem[];
 }
 
+/**
+ * Converts a string id to a MongoDB ObjectId after validation.
+ *
+ * @param id - Raw object id candidate from a caller.
+ * @returns A valid MongoDB ObjectId.
+ * @throws {Error} When the identifier is not a valid ObjectId.
+ */
 function toObjectId(id: string) {
   if (!mongoose.Types.ObjectId.isValid(id)) {
     throw new Error('Invalid identifier');
@@ -39,6 +58,10 @@ function toObjectId(id: string) {
 
 /**
  * Returns dashboard list data with folder colors for immediate frontend reflection.
+ *
+ * @param userId - Current authenticated user id.
+ * @param options - Optional parent folder and preferred layout mode.
+ * @returns Normalized folders and files for the requested location.
  */
 export async function getDashboardList(
   userId: string,

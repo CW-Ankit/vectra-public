@@ -5,9 +5,18 @@ import os from 'os';
 import { uploadToTelegram } from './telegram';
 
 /**
- * Transcode a video buffer to a specific resolution and return the result as a buffer
+ * Supported low-resolution variants generated for uploaded videos.
  */
-export async function transcodeVideo(inputPath: string, resolution: '144p' | '360p' | '720p'): Promise<string> {
+type VideoResolution = '144p' | '360p' | '720p';
+
+/**
+ * Transcodes a local video file to a specific resolution.
+ *
+ * @param inputPath - Absolute path to the source file.
+ * @param resolution - Target output resolution.
+ * @returns Absolute path to the generated MP4 file.
+ */
+export async function transcodeVideo(inputPath: string, resolution: VideoResolution): Promise<string> {
   const tempDir = os.tmpdir();
   const outputPath = path.join(tempDir, `transcoded_${resolution}_${Date.now()}.mp4`);
 
@@ -31,6 +40,10 @@ export async function transcodeVideo(inputPath: string, resolution: '144p' | '36
 
 /**
  * Process video: Generate low-res versions and upload to Telegram
+ *
+ * @param inputBuffer - Source video bytes.
+ * @param filename - Original file name used for generated assets.
+ * @returns Telegram file metadata keyed by generated resolution.
  */
 export async function processVideoQualities(inputBuffer: Buffer, filename: string) {
   const tempDir = os.tmpdir();
@@ -38,7 +51,7 @@ export async function processVideoQualities(inputBuffer: Buffer, filename: strin
   fs.writeFileSync(inputPath, inputBuffer);
 
   const results: any = {};
-  const resolutions: ('144p' | '360p')[] = ['144p', '360p'];
+  const resolutions: VideoResolution[] = ['144p', '360p'];
 
   for (const res of resolutions) {
     try {

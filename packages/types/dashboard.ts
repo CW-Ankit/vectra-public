@@ -1,5 +1,11 @@
+/**
+ * Dashboard layout mode supported by clients.
+ */
 export type DashboardLayout = 'list' | 'grid';
 
+/**
+ * Folder item displayed in dashboard responses.
+ */
 export interface DashboardFolder {
   id: string;
   name: string;
@@ -9,6 +15,9 @@ export interface DashboardFolder {
   kind: 'folder';
 }
 
+/**
+ * File item displayed in dashboard responses.
+ */
 export interface DashboardFile {
   id: string;
   name: string;
@@ -18,6 +27,9 @@ export interface DashboardFile {
   kind: 'file';
 }
 
+/**
+ * Aggregate dashboard listing data.
+ */
 export interface DashboardListData {
   layout: DashboardLayout;
   folders: DashboardFolder[];

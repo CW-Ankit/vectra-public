@@ -3,9 +3,14 @@ import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 
-// Load env from apps/web/.env.local
+/**
+ * Loads environment variables from the web app local env file.
+ */
 dotenv.config({ path: path.join(__dirname, 'apps/web/.env.local') });
 
+/**
+ * Small manual smoke test that uploads a text buffer to Telegram.
+ */
 async function test() {
   try {
     console.log('Starting upload test...');

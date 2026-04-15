@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 
+/**
+ * Mongoose schema definition for folder metadata and hierarchy.
+ */
 const FolderSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -43,6 +46,9 @@ const FolderSchema = new mongoose.Schema({
   },
 });
 
+/**
+ * Ensures the update timestamp is refreshed on save.
+ */
 FolderSchema.pre('save', function() {
   this.updatedAt = new Date();
 });
