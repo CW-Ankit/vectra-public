@@ -1,6 +1,12 @@
 import { Bot, InputFile } from 'grammy';
 
+/**
+ * Telegram bot token used for Bot API calls.
+ */
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+/**
+ * Target chat/channel identifier where files are uploaded.
+ */
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 if (!TELEGRAM_BOT_TOKEN) {
@@ -11,9 +17,11 @@ const bot = new Bot(TELEGRAM_BOT_TOKEN);
 
 /**
  * Upload a file to Telegram and return the file_id and message_id
- * @param buffer Buffer of the file content
- * @param filename Original filename
- * @param mimeType Mime type of the file
+ *
+ * @param buffer - Buffer of the file content.
+ * @param filename - Original filename.
+ * @param mimeType - Mime type of the file.
+ * @returns Uploaded file details returned by Telegram.
  */
 export async function uploadToTelegram(buffer: Buffer, filename: string, mimeType: string) {
   if (!TELEGRAM_CHAT_ID) {
@@ -52,7 +60,9 @@ export async function uploadToTelegram(buffer: Buffer, filename: string, mimeTyp
 
 /**
  * Get the direct download URL for a file from Telegram
- * @param fileId Telegram file_id
+ *
+ * @param fileId - Telegram file_id.
+ * @returns Direct download URL for the stored file.
  */
 export async function getTelegramDownloadUrl(fileId: string) {
   const file = await bot.api.getFile(fileId);

@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 
+/**
+ * Mongoose schema definition for user credentials and Telegram linkage.
+ */
 const UserSchema = new mongoose.Schema({
   username: {
     type: String,
