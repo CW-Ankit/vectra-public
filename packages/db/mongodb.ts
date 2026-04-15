@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 
+/**
+ * MongoDB connection string loaded from environment variables.
+ */
 const MONGODB_URI = process.env.MONGODB_URI;
 
 if (!MONGODB_URI) {
@@ -17,6 +20,11 @@ if (!cached) {
   cached = (global as any).mongoose = { conn: null, promise: null };
 }
 
+/**
+ * Creates (or reuses) the active Mongoose connection.
+ *
+ * @returns Connected mongoose instance.
+ */
 async function dbConnect() {
   if (cached.conn) {
     return cached.conn;

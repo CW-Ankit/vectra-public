@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 
+/**
+ * Mongoose schema definition for persisted file metadata.
+ */
 const FileSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -66,6 +69,9 @@ const FileSchema = new mongoose.Schema({
   },
 });
 
+/**
+ * Ensures the update timestamp is refreshed on save.
+ */
 FileSchema.pre('save', function() {
   this.updatedAt = new Date();
 });
