@@ -44,6 +44,17 @@ const FileSchema = new mongoose.Schema({
     enum: ['active', 'trashed', 'deleted'],
     default: 'active',
   },
+  isStarred: {
+    type: Boolean,
+    default: false,
+  },
+  trashedAt: {
+    type: Date,
+    default: null,
+  },
+  tags: [{
+    type: String,
+  }],
   createdAt: {
     type: Date,
     default: Date.now,
@@ -57,5 +68,8 @@ const FileSchema = new mongoose.Schema({
 FileSchema.pre('save', function() {
   this.updatedAt = new Date();
 });
+
+// TTL Index for automatic deletion of trashed items (90 days)
+FileSchema.index({ trashedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 });
 
 export default mongoose.models.File || mongoose.model('File', FileSchema);

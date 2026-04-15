@@ -20,6 +20,21 @@ const FolderSchema = new mongoose.Schema({
     enum: ['active', 'trashed', 'deleted'],
     default: 'active',
   },
+  isStarred: {
+    type: Boolean,
+    default: false,
+  },
+  trashedAt: {
+    type: Date,
+    default: null,
+  },
+  tags: [{
+    type: String,
+  }],
+  color: {
+    type: String,
+    default: '#3b82f6', // Default blue-500
+  },
   createdAt: {
     type: Date,
     default: Date.now,
@@ -33,5 +48,8 @@ const FolderSchema = new mongoose.Schema({
 FolderSchema.pre('save', function() {
   this.updatedAt = new Date();
 });
+
+// TTL Index for automatic deletion of trashed items (90 days)
+FolderSchema.index({ trashedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 });
 
 export default mongoose.models.Folder || mongoose.model('Folder', FolderSchema);
