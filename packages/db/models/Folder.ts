@@ -28,12 +28,10 @@ const FolderSchema = new mongoose.Schema({
     type: Date,
     default: null,
   },
-  tags: [{
-    type: String,
-  }],
   color: {
     type: String,
     default: '#3b82f6', // Default blue-500
+    match: /^#(?:[0-9a-fA-F]{3}){1,2}$/,
   },
   createdAt: {
     type: Date,
@@ -51,5 +49,8 @@ FolderSchema.pre('save', function() {
 
 // TTL Index for automatic deletion of trashed items (90 days)
 FolderSchema.index({ trashedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 });
+FolderSchema.index({ userId: 1, parentId: 1, status: 1 });
+FolderSchema.index({ userId: 1, isStarred: 1, updatedAt: -1 });
+FolderSchema.index({ userId: 1, color: 1 });
 
 export default mongoose.models.Folder || mongoose.model('Folder', FolderSchema);
