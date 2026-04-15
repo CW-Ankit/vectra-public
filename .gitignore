@@ -24,5 +24,4 @@ Thumbs.db
 # Transcoding Temp Files
 transcoded_*.mp4
 input_*.mp4
-apps/web
-apps/web
+
