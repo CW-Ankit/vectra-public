@@ -1,7 +1,7 @@
 {
   "name": "vectra",
   "version": "1.0.0",
-  "description": "",
+  "description": "not your usual storage drive",
   "main": "index.js",
   "scripts": {
     "dev:web": "pnpm --filter web dev",

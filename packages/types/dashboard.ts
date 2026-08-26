@@ -35,3 +35,24 @@ export interface DashboardListData {
   folders: DashboardFolder[];
   files: DashboardFile[];
 }
+
+/**
+ * Search request parameters.
+ */
+export interface SearchRequest {
+  q?: string;
+  tags?: string;
+  limit?: number;
+  offset?: number;
+}
+
+/**
+ * Search response data.
+ */
+export interface SearchResponse {
+  success: boolean;
+  files: DashboardFile[];
+  total: number;
+  limit: number;
+  offset: number;
+}

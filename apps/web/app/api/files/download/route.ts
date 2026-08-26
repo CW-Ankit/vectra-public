@@ -25,28 +25,56 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'File not found' }, { status: 404 });
     }
 
-    // Since we are using CHUNKED upload, for now, let's just get the first chunk's URL
-    // for preview and simple playback if it's not a multi-chunk file.
-    // If it is multi-chunk, we might need a more complex streaming proxy.
+    // If it is multi-chunk, we use a streaming proxy to combine all chunks into one response.
+    const proxy = searchParams.get('proxy') === 'true';
+
+    if (proxy) {
+      const stream = new ReadableStream({
+        async start(controller) {
+          try {
+            for (const chunk of file.chunks) {
+              const chunkUrl = await getTelegramDownloadUrl(chunk.fileId);
+              const response = await fetch(chunkUrl);
+              
+              if (!response.ok) {
+                throw new Error(`Failed to fetch chunk ${chunk.chunkIndex}: ${response.statusText}`);
+              }
+              
+              const reader = response.body?.getReader();
+              if (!reader) {
+                throw new Error(`Failed to get reader for chunk ${chunk.chunkIndex}`);
+              }
+              
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                controller.enqueue(value);
+              }
+            }
+            controller.close();
+          } catch (err: any) {
+            console.error('Stream Error:', err);
+            controller.error(err);
+          }
+        },
+      });
+
+      return new NextResponse(stream, {
+        headers: {
+          'Content-Type': file.mimeType || 'application/octet-stream',
+          'Content-Disposition': `inline; filename="${file.name}"`,
+          'Content-Length': file.size ? file.size.toString() : undefined,
+        },
+      });
+    }
+
+    // For non-proxied requests (e.g. simple previews), we provide the URL of the first chunk.
     const firstChunk = file.chunks[0];
     if (!firstChunk) {
       return NextResponse.json({ error: 'No chunks found for this file' }, { status: 404 });
     }
 
     const url = await getTelegramDownloadUrl(firstChunk.fileId);
-    const proxy = searchParams.get('proxy') === 'true';
-
-    if (proxy) {
-      const response = await fetch(url);
-      const blob = await response.blob();
-      return new NextResponse(blob, {
-        headers: {
-          'Content-Type': file.mimeType || 'application/octet-stream',
-          'Content-Disposition': `inline; filename="${file.name}"`,
-        },
-      });
-    }
-    
     return NextResponse.json({ success: true, url, mimeType: file.mimeType });
   } catch (error: any) {
     console.error('Download Error:', error);
